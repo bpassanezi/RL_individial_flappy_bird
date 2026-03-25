@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.12.15)  25 MAR 2026 15:03
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.12.15)  25 MAR 2026 15:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -458,8 +458,11 @@ ef
 File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count332
 \l__pdf_internal_box=\box104
+) (./main.aux
+
+LaTeX Warning: Label `fig:sarsa_heatmap' multiply defined.
+
 )
-No file main.aux.
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 31.
@@ -480,7 +483,7 @@ LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 31.
 LaTeX Font Info:    ... okay on input line 31.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 31.
 LaTeX Font Info:    ... okay on input line 31.
-(/usr/local/texlive/2025basic/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+ (/usr/local/texlive/2025basic/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count333
 \scratchdimen=\dimen256
@@ -505,6 +508,7 @@ File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
 Package hyperref Info: Link coloring OFF on input line 31.
+ (./main.out) (./main.out)
 \@outlinefile=\write3
 \openout3 = `main.out'.
 
@@ -570,19 +574,19 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 43.
 
-<./figures/pseudocode_mc.png, id=4, 1216.545pt x 603.25375pt>
+<./figures/pseudocode_mc.png, id=9, 1216.545pt x 603.25375pt>
 File: ./figures/pseudocode_mc.png Graphic file (type png)
 <use ./figures/pseudocode_mc.png>
-Package pdftex.def Info: ./figures/pseudocode_mc.png  used on input line 53.
+Package pdftex.def Info: ./figures/pseudocode_mc.png  used on input line 55.
 (pdftex.def)             Requested size: 328.82707pt x 163.05557pt.
-<./figures/pseudocode_sarsa.png, id=6, 516.93124pt x 437.635pt>
+<./figures/pseudocode_sarsa.png, id=11, 516.93124pt x 437.635pt>
 File: ./figures/pseudocode_sarsa.png Graphic file (type png)
 <use ./figures/pseudocode_sarsa.png>
-Package pdftex.def Info: ./figures/pseudocode_sarsa.png  used on input line 63.
+Package pdftex.def Info: ./figures/pseudocode_sarsa.png  used on input line 65.
 
 (pdftex.def)             Requested size: 328.82707pt x 278.39597pt.
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 7415) has occurred while \output is active []
 
 
 
@@ -597,7 +601,7 @@ See the LaTeX manual or LaTeX Companion for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.91 \end{abstract}
+l.93 \end{abstract}
                    
 Your command was ignored.
 Type  I <command> <return>  to replace it with another command,
@@ -606,7 +610,7 @@ or  <return>  to continue without it.
 ! Extra \endgroup.
 \end  ...end#1\endcsname \@checkend {#1}\endgroup 
                                                   \UseHook {env/#1/after}\if...
-l.91 \end{abstract}
+l.93 \end{abstract}
                    
 Things are pretty mixed up, but I think the worst is over.
 
@@ -614,30 +618,30 @@ Things are pretty mixed up, but I think the worst is over.
 
 [2 <./figures/pseudocode_sarsa.png>]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 142.
-<figures/comparison_mc_sarsa.png, id=41, 433.62pt x 289.08pt>
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 144.
+<figures/comparison_mc_sarsa.png, id=47, 433.62pt x 289.08pt>
 File: figures/comparison_mc_sarsa.png Graphic file (type png)
 <use figures/comparison_mc_sarsa.png>
-Package pdftex.def Info: figures/comparison_mc_sarsa.png  used on input line 15
-8.
+Package pdftex.def Info: figures/comparison_mc_sarsa.png  used on input line 16
+0.
 (pdftex.def)             Requested size: 328.82707pt x 219.22668pt.
 
 
 [3]
-<figures/montecarlo_heatmap.png, id=53, 462.528pt x 346.896pt>
+<figures/montecarlo_heatmap.png, id=58, 462.528pt x 346.896pt>
 File: figures/montecarlo_heatmap.png Graphic file (type png)
 <use figures/montecarlo_heatmap.png>
-Package pdftex.def Info: figures/montecarlo_heatmap.png  used on input line 170
+Package pdftex.def Info: figures/montecarlo_heatmap.png  used on input line 172
 .
 (pdftex.def)             Requested size: 211.38832pt x 158.54192pt.
-<figures/montecarlo_policy.png, id=54, 433.62pt x 433.62pt>
+<figures/montecarlo_policy.png, id=59, 433.62pt x 433.62pt>
 File: figures/montecarlo_policy.png Graphic file (type png)
 <use figures/montecarlo_policy.png>
-Package pdftex.def Info: figures/montecarlo_policy.png  used on input line 177.
+Package pdftex.def Info: figures/montecarlo_policy.png  used on input line 179.
 
 (pdftex.def)             Requested size: 211.38832pt x 211.39055pt.
 
-Overfull \hbox (5.13763pt too wide) in paragraph at lines 177--179
+Overfull \hbox (5.13763pt too wide) in paragraph at lines 179--181
  []\T1/cmr/m/n/9 `' 
  []
 
@@ -651,20 +655,20 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.183 
+l.185 
        <./figures/comparison_mc_sarsa.png>]
-<figures/sarsa_heatmap.png, id=65, 462.528pt x 346.896pt>
+<figures/sarsa_heatmap.png, id=70, 462.528pt x 346.896pt>
 File: figures/sarsa_heatmap.png Graphic file (type png)
 <use figures/sarsa_heatmap.png>
-Package pdftex.def Info: figures/sarsa_heatmap.png  used on input line 188.
+Package pdftex.def Info: figures/sarsa_heatmap.png  used on input line 190.
 (pdftex.def)             Requested size: 211.38832pt x 158.54192pt.
-<figures/sarsa_policy.png, id=66, 433.62pt x 433.62pt>
+<figures/sarsa_policy.png, id=71, 433.62pt x 433.62pt>
 File: figures/sarsa_policy.png Graphic file (type png)
 <use figures/sarsa_policy.png>
-Package pdftex.def Info: figures/sarsa_policy.png  used on input line 195.
+Package pdftex.def Info: figures/sarsa_policy.png  used on input line 197.
 (pdftex.def)             Requested size: 211.38832pt x 211.39055pt.
 
-Overfull \hbox (5.13763pt too wide) in paragraph at lines 195--197
+Overfull \hbox (5.13763pt too wide) in paragraph at lines 197--199
  []\T1/cmr/m/n/9 `' 
  []
 
@@ -678,18 +682,18 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.201 
+l.203 
       
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.201 
+l.203 
        <./figures/montecarlo_heatmap.png> <./figures/montecarlo_policy.png>]
-<figures/mc_params.png, id=75, 578.16pt x 433.62pt>
+<figures/mc_params.png, id=80, 578.16pt x 433.62pt>
 File: figures/mc_params.png Graphic file (type png)
 <use figures/mc_params.png>
-Package pdftex.def Info: figures/mc_params.png  used on input line 212.
+Package pdftex.def Info: figures/mc_params.png  used on input line 214.
 (pdftex.def)             Requested size: 375.80544pt x 281.84966pt.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -701,18 +705,18 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.217 
+l.219 
       
 pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.217 
+l.219 
        <./figures/sarsa_heatmap.png> <./figures/sarsa_policy.png>]
-<figures/sarsa_params.png, id=85, 578.16pt x 433.62pt>
+<figures/sarsa_params.png, id=90, 578.16pt x 433.62pt>
 File: figures/sarsa_params.png Graphic file (type png)
 <use figures/sarsa_params.png>
-Package pdftex.def Info: figures/sarsa_params.png  used on input line 224.
+Package pdftex.def Info: figures/sarsa_params.png  used on input line 226.
 (pdftex.def)             Requested size: 375.80544pt x 281.84966pt.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -724,13 +728,13 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.6}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.229 
+l.231 
        <./figures/mc_params.png>]
-<figures/environment_change_comparison.png, id=94, 622.9674pt x 382.3083pt>
+<figures/environment_change_comparison.png, id=99, 622.9674pt x 382.3083pt>
 File: figures/environment_change_comparison.png Graphic file (type png)
 <use figures/environment_change_comparison.png>
 Package pdftex.def Info: figures/environment_change_comparison.png  used on inp
-ut line 241.
+ut line 243.
 (pdftex.def)             Requested size: 375.80544pt x 230.63512pt.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -742,7 +746,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.7}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.246 
+l.248 
        <./figures/sarsa_params.png>]
 
 [9
@@ -750,7 +754,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.8}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.266 \end{document}
+l.268 \end{document}
                      <./figures/environment_change_comparison.png>] (./main.aux
 )
  ***********
@@ -759,29 +763,23 @@ L3 programming layer <2025-01-18>
  ***********
 
 
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+LaTeX Warning: There were multiply-defined labels.
 
-
-Package rerunfilecheck Warning: File `main.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `main.out':
-(rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  398D8180939AA45F51FE741E16E411E1;583.
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: 398D8180939AA45F51FE741E16E411E1;583.
  ) 
 Here is how much of TeX's memory you used:
- 11136 strings out of 474662
- 168862 string characters out of 5751108
- 574150 words of memory out of 5000000
- 33993 multiletter control sequences out of 15000+600000
+ 11146 strings out of 474662
+ 168971 string characters out of 5751108
+ 574782 words of memory out of 5000000
+ 33997 multiletter control sequences out of 15000+600000
  575729 words of font info for 83 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
- 75i,8n,79p,601b,464s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,8n,79p,622b,464s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </Users/bpassanezi/Library/texlive/2025basic/texmf-var/fonts/pk/ljfour/jknap
 pen/ec/ecbx0900.600pk> </Users/bpassanezi/Library/texlive/2025basic/texmf-var/f
-onts/pk/ljfour/jknappen/ec/ectt1000.600pk> </Users/bpassanezi/Library/texlive/2
-025basic/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1000.600pk> </Users/bpassane
+onts/pk/ljfour/jknappen/ec/ecti1000.600pk> </Users/bpassanezi/Library/texlive/2
+025basic/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk> </Users/bpassane
 zi/Library/texlive/2025basic/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1000.600
 pk> </Users/bpassanezi/Library/texlive/2025basic/texmf-var/fonts/pk/ljfour/jkna
 ppen/ec/ecbx1200.600pk> </Users/bpassanezi/Library/texlive/2025basic/texmf-var/
@@ -799,10 +797,10 @@ ic/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2025basic/texmf-dist/fonts/type1
 pe1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2025basic/texmf-dist/fonts/
 type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025basic/texmf-dist/fo
 nts/type1/public/amsfonts/cm/cmsy7.pfb>
-Output written on main.pdf (9 pages, 1781631 bytes).
+Output written on main.pdf (9 pages, 1785078 bytes).
 PDF statistics:
- 488 PDF objects out of 1000 (max. 8388607)
- 136 compressed objects within 2 object streams
+ 505 PDF objects out of 1000 (max. 8388607)
+ 142 compressed objects within 2 object streams
  39 named destinations out of 1000 (max. 500000)
- 51 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 59 words of extra memory for PDF output out of 10000 (max. 10000000)
 
