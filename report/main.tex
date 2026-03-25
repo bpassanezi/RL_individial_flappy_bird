@@ -1,0 +1,268 @@
+\documentclass[runningheads]{llncs}
+%
+\usepackage[T1]{fontenc}
+% T1 fonts will be used to generate the final print and online PDFs,
+% so please use T1 fonts in your manuscript whenever possible.
+% Other font encondings may result in incorrect characters.
+%
+\usepackage{graphicx}
+% Used for displaying a sample figure. If possible, figure files should
+% be included in EPS format.
+%
+% If you use the hyperref package, please uncomment the following two lines
+% to display URLs in blue roman font according to Springer's eBook style:
+%\usepackage{color}
+%\renewcommand\UrlFont{\color{blue}\rmfamily}
+%\urlstyle{rm}
+%
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage{float}
+\usepackage{booktabs}
+
+
+\date{\today}
+
+\begin{document}
+
+\title{Contribution Title}
+%
+%\titlerunning{Abbreviated paper title}
+% If the paper title is too long for the running head, you can set
+% an abbreviated paper title here
+%
+\title{Reinforcement Learning Individual Assignment: \\ Applying Monte Carlo and Sarsa($\lambda$) to Text Flappy Bird}
+\author{Beatriz Soares Passanezi}
+
+\maketitle
+
+\section{Introduction}
+This report covers the application of two foundational reinforcement learning algorithms \textbf{Monte Carlo} and \textbf{Sarsa($\lambda$)} to the `TextFlappyBird-v0` gym environment.
+
+\subsection{Monte Carlo Control}
+
+To implement the Monte Carlo Control method, we followed the constant-$\alpha$ MC control algorithm, which can be seen in the pseucode below:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{./figures/pseudocode_mc.png}
+    \label{fig:pseudocode_mc}
+\end{figure}
+
+\subsection{Linear Sarsa($\lambda$) Control}
+
+To implement the Sarsa($\lambda$) Control method, we followed the Sarsa($\lambda$) algorithm presented in section 12.7 from the textbook:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{./figures/pseudocode_sarsa.png}
+    \label{fig:pseudocode_sarsa}
+\end{figure}
+
+
+\subsection{Algorithmic Comparison: Monte Carlo vs. Linear Sarsa($\lambda$)}
+
+The main differences in both algorithms can be split in 2 areas:
+
+\subsubsection{Update Logic: Full-Episode vs. Bootstrapping}
+The Monte Carlo (MC) agent updates its values every episode, using the complete cumulative return $G_t = \sum_{k=0}^{T-t-1} \gamma^k R_{t+k+1}$. This ensures an unbiased estimate but introduces high variance, as the return varies highly depending on the episode outcome.
+
+On the other hand, Sarsa($\lambda$) utilizes \textit{Temporal Difference (TD) learning}, which bootstraps the current value estimate. It updates the weights at every time step using the TD-error $\delta_t$:
+\[ \delta_t = R_{t+1} + \gamma \hat{q}(S_{t+1}, A_{t+1}, \mathbf{w}_t) - \hat{q}(S_t, A_t, \mathbf{w}_t) \]
+
+By updating "online," Sarsa($\lambda$) learns significantly faster in the Flappy Bird environment, where episodes can be long and terminal rewards (crashing) need to be propagated back to earlier states immediately.
+
+\subsubsection{State Representation: Tabular vs. Linear Approximation}
+Another difference is in how the agents stores the values.
+
+The MC agent utilizes a \textbf{Tabular representation}, maintaining an explicit state-action matrix. This requires a discrete entry for every unique $(x, y)$ coordinate, meaning the agent cannot generalize; learning about one pipe position provides no information about a slightly different one. It also implies that for too large spaces, the agent would need too much memory to store the different values.
+
+The Sarsa($\lambda$) agent employs \textbf{Linear Function Approximation}. Instead of a table, it learns a weight vector $\mathbf{w}$. The state-action value is estimated as a linear combination of features:
+\[ \hat{q}(s, a, \mathbf{w}) = \mathbf{w}^T \mathbf{x}(s, a) \]
+
+We implemented a \textit{feature map} $\mathbf{x}(s, a)$ that projects the environment coordinates into a high-dimensional sparse vector. In the current environment, as the number of states was not very big, we used a one-hot encoding for this assignment. However, if we had a higher grid or a continuous space, we could use a Tile Grid for scalability.
+
+
+\end{abstract}
+
+\section{Experimental Setup}
+Our experimental framework trains both the Monte Carlo and the Sarsa($\lambda$) agents for 50,000 episodes on \texttt{TextFlappyBird-v0}.
+
+We implemented the environment with the parameters: 
+
+\begin{itemize}
+    \item $height = 15$
+    \item $width = 20$
+    \item $pipe-gap = 4$
+\end{itemize}
+
+This returns the following states:
+
+\begin{itemize}
+    \item $x$: horizontal distance to the next pipe gap (from -10 to 10)
+    \item $y$: vertical hight of the bird
+\end{itemize}
+
+And the following actions:
+
+\begin{itemize}
+    \item $0$: do nothing
+    \item $1$: flap
+\end{itemize}
+
+\subsection{Monte Carlo Parameters}
+
+For the Monte Carlo algorithm, we used the following parameters:
+
+\begin{itemize}
+    \item $\alpha = 0.1$
+    \item $\gamma = 0.95$
+    \item $\epsilon = 1.0$
+    \item $\epsilon_{decay} = 0.9997$
+    \item $\epsilon_{min} = 0.05$
+\end{itemize}
+
+\subsection{Sarsa($\lambda$) Parameters}
+
+For the Sarsa($\lambda$) algorithm, we used the following parameters:
+
+\begin{itemize}
+    \item $\alpha = 0.1$
+    \item $\gamma = 1.0$
+    \item $\lambda = 0.9$
+    \item $\epsilon = 0.05$
+\end{itemize}
+
+\section{Environment Environments Limitations}
+\subsection{\texttt{TextFlappyBird-v0} vs \texttt{TextFlappyBird-screen-v0}}
+The standard \texttt{TextFlappyBird-v0} that was used transforms the environment states into a simplified spatial geometry with simple states. It returns a tuple of relative distances $(dx, dy)$ with the distance from the bird to the pipe gap. Since this tuple is discrete, the state space is small and we were able to use a tabular approach for monte carlo for example.
+On the other hand, the \texttt{TextFlappyBird-screen-v0} is much more complex as instead of the simple bird position, it returns raw matrix arrays capturing the entire rendered screen pixels. This increases the search space significantly which would overflow a tabular model as the Monte Carlo we are using. This could be tackled by using Tile Coding for exapmle, but for the sake of the project to investigate the MC and Sarsa algorithm, the first environment was chosen.
+
+\section{Results and Parameter Sweeping}
+
+\subsection{Learning Curves}
+
+For the set of default parameters cited above, we can see below the comparison of the learning curves for both algorithms.
+
+We can see that the in the beginning Monte Carlo model outperforms the SARSA model until 10000 episodes and that the performance improves almost linearly until episode ~5000 mainly due to the eps\_decay parameter which means that around episode 5000 the model sttoped exploring so much ans is using mainly the best policy. We can also see that the Monte Carlo model has a much more volatile curve.
+
+SARSA model on the other hand demonstrates a steady and more constant improvement with a jump in the episode 12500. After this threshold, it seems to have learned already a good policy and consistently outperforms MC.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/comparison_mc_sarsa.png}
+    \caption{Learning Curves: Average Rewards Gained per Episode}
+    \label{fig:learning_curve}
+\end{figure}
+
+\subsection{State-Value and Policy Heatmaps}
+To interpret what the agent learned, we can also analyze the value functions and the optimal policies learned for each algorithm.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/montecarlo_heatmap.png}
+        \vspace{2.5cm} \rule{\linewidth}{0.5pt}
+        \caption{Monte Carlo Value Heatmap}
+        \label{fig:mc_heatmap}
+    \end{minipage}\hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/montecarlo_policy.png}
+        \vspace{2.5cm} \rule{\linewidth}{0.5pt}`'
+        \caption{Sarsa($\lambda$) Policy Heatmap}
+        \label{fig:mc_policy}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/sarsa_heatmap.png}
+        \vspace{2.5cm} \rule{\linewidth}{0.5pt}
+        \caption{Sarsa($\lambda$) Value Heatmap}
+        \label{fig:sarsa_heatmap}
+    \end{minipage}\hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/sarsa_policy.png}
+        \vspace{2.5cm} \rule{\linewidth}{0.5pt}`'
+        \caption{Sarsa($\lambda$) Policy Heatmap}
+        \label{fig:sarsa_heatmap}
+    \end{minipage}
+\end{figure}
+
+We can see that that for the SARSA model, it clearly found a good region in the middle with a high value whereas the MC model seems to be stuck more on another region in which it's more distant to the pipe.
+
+\subsection{Parameter Sweeping}
+
+We also evaluated different parameters for both algorithms to understand the sensitivity of the models to them. For the Monte Carlo, we evaluated different $\epsilon$-decay rates and for the Sarsa($\lambda$) we evaluated different $\alpha$ and $\lambda$ values.
+
+\subsubsection{Parameter Sweeping Monte Carlo}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/mc_params.png}
+    % \vspace{4cm} \rule{0.8\textwidth}{0.5pt}
+    \caption{Monte Carlo Output Hyperparameters Search Comparisons.}
+    \label{fig:mc_param_sweep}
+\end{figure}
+
+For the Monte Carlo parameters, we can clearly see that with a higher eps\_decay rate the model seems more stable but the reward is lower, meaning it's still exploring a lot in the next episodes. For the lower eps\_decay, the model stops exploring earlier on so it has a higher reward in the future episodes, but it has a higher variance.
+
+\subsubsection{Parameter Sweeping SARSA($\lambda$)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/sarsa_params.png}
+    % \vspace{4cm} \rule{0.8\textwidth}{0.5pt}
+    \caption{Sarsa($\lambda$) Output Hyperparameters Search Comparisons.}
+    \label{fig:sarsa_param_sweep}
+\end{figure}
+
+For the SARSA($\lambda$) parameters, we can see that the model is not very sensitive to the $\alpha$ parameter as the curves are very similar. For the $\lambda$ parameter, we can see that with a higher $\lambda$ the model seems to learn faster and has a higher reward in the end, which makes sense as it is giving more weight to the future rewards.
+
+\section{Generalizability To New Level Bounds}
+We also evaluated our default-trained Sarsa Agent (\texttt{height=15}, \texttt{pipe\_gap=4}) on a customized new level setup configured identically but constricted (\texttt{height=20}, \texttt{pipe\_gap=3}).
+
+By default tabular models lack genuine generalization since they do not associate any relation between states (for example the model will not know that distance 6 from the pipe is very similar to distance 7). Because of this, we would expect Monte Carlo model to generalize worst than the SARSA($\lambda$) model, which uses a linear function approximation and can generalize better to unseen states.
+
+We can see this in the charts below:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/environment_change_comparison.png}
+    % \vspace{4cm} \rule{0.8\textwidth}{0.5pt}
+    \caption{Environment change comparison for Sarsa and MC.}
+    \label{fig:environment_change}
+\end{figure}
+
+
+When we compute the average statistics we also get the following results for the average reward per episode:
+
+\begin{itemize}
+    \item Sarsa (Original) Mean: 242.86 +- 226.87
+    \item Sarsa (New env)     Mean: 11.21 +- 7.13
+    \item MC (Original)    Mean: 134.64 +- 125.04
+    \item MC (New env)        Mean: 26.51 +- 22.90
+\end{itemize}
+
+We can see that the Sarsa($\lambda$) significantly outperforms MC in the "old" environment in which it was trained (as expected) but it also outperforms in the new environment. This is due to the fact that the Sarsa($\lambda$) model can generalize better to unseen states due to its linear function approximation, whereas the MC model is more "rigid" and cannot generalize well to new states.
+
+\section{Conclusion}
+
+This study compared the performance of Monte Carlo and Sarsa($\lambda$) within the \texttt{TextFlappyBird-v0} environment. The experimental results show the fundamental trade-offs between these two models in Reinforcement Learning.
+
+The \textbf{Monte Carlo agent} benefited from an unbiased estimation of returns, producing a highly detailed and intuitive value function heatmap. However, its performance was strictly tied to a carefully tuned $\epsilon$-decay schedule. Without an extensive initial exploration phase, the tabular model failed to populate the state-action matrix sufficiently, leading to sub-optimal policies. Furthermore, its lack of generalization became evident when tested against environment perturbations, where it relied entirely on previously cached experiences.
+
+In contrast, \textbf{Sarsa($\lambda$)} demonstrated the superior efficiency of \textit{Temporal Difference} learning and \textit{Function Approximation}. Although it required more episodes to reach its "breakthrough" point (approximately 11,000 episodes), the resulting policy was significantly more robust, achieving nearly double the average reward of the MC agent. The eligibility traces ($\lambda=0.9$) were instrumental in solving the credit assignment problem, allowing the agent to propagate the "death" penalty backward through long sequences of actions.
+\end{document}
+
+\end{document}
